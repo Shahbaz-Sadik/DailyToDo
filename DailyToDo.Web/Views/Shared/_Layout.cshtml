@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · DailyToDo</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" asp-controller="Todos" asp-action="Index"><span class="brand-mark">d</span> DailyToDo</a>
+        <span class="top-note"><span class="status-dot"></span> YOUR SMALL CORNER OF CALM</span>
+    </header>
+    <main>@RenderBody()</main>
+    <footer>Made for steady progress <span>✳</span></footer>
+</body>
+</html>

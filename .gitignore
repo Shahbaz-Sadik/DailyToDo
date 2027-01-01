@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+DailyToDo.Web/logs/*.log*
+DailyToDo.Web/data-protection-keys/
+
+# Local IDE state
+.idea/
+*.user

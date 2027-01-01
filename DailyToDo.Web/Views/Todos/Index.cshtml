@@ -1,0 +1,38 @@
+@model IReadOnlyList<TodoItem>
+@{
+    ViewData["Title"] = "Today";
+    var done = Model.Count(item => item.IsComplete);
+    var percent = Model.Count == 0 ? 0 : (int)Math.Round(done * 100.0 / Model.Count);
+}
+<section class="page-heading">
+    <p class="eyebrow">YOUR TASK SPACE <span> / </span> MONDAY, SEPTEMBER 16</p>
+    <h1>A little progress<br />goes a <em>long way.</em></h1>
+    <p class="intro">Keep your focus on what matters today. One thing at a time.</p>
+</section>
+<section class="board">
+    <div class="board-head">
+        <div><p class="eyebrow">TODAY'S LIST</p><h2>Your tasks <span class="count">@Model.Count</span></h2></div>
+        <div class="progress"><div class="progress-copy"><span>DAILY PROGRESS</span><strong>@percent%</strong></div><div class="track"><span style="width:@percent%"></span></div></div>
+    </div>
+    @if (TempData["Error"] is string error) { <p class="error">@error</p> }
+    <div class="tasks">
+        @foreach (var item in Model)
+        {
+            <article class="task @(item.IsComplete ? "completed" : "")">
+                <form asp-action="Toggle" method="post">
+                    <input type="hidden" name="id" value="@item.Id" />
+                    <button class="check" type="submit" aria-label="Toggle @item.Title">@(item.IsComplete ? "✓" : "")</button>
+                </form>
+                <span class="task-title">@item.Title</span>
+                <span class="task-state">@(item.IsComplete ? "DONE" : "IN PROGRESS")</span>
+            </article>
+        }
+        @if (Model.Count == 0) { <p class="empty">Your list is clear. Add a task to get started.</p> }
+    </div>
+    <form class="add-form" asp-action="Create" method="post">
+        <span class="plus">＋</span>
+        <input name="title" placeholder="Add a task to your list..." aria-label="Task title" maxlength="200" />
+        <button type="submit">Add task <span>↗</span></button>
+    </form>
+</section>
+<p class="hint"><span>✦</span> Small steps count. Keep showing up.</p>
