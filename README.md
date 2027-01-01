@@ -14,6 +14,14 @@ Open `http://localhost:8080/`. MongoDB is also available on `mongodb://localhost
 
 Stop the services with `docker compose down`. The named volume remains so your todos persist. To also delete the database data, run `docker compose down --volumes`.
 
+To build and run your current local source instead of the published image, use the development override:
+
+```sh
+docker compose -f compose.yaml -f compose.dev.yaml up -d --build
+```
+
+This builds the web image as `dailytodo-local:dev` and starts it with the same MongoDB service. Use `docker compose down` to stop both services.
+
 This MongoDB container is configured without authentication for local development. Do not expose it to an untrusted network.
 
 ## Run the app directly

@@ -1,0 +1,7 @@
+services:
+  web:
+    image: dailytodo-local:dev
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: Dockerfile
