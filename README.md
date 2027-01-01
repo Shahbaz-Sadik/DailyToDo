@@ -4,15 +4,15 @@ A .NET 10 MVC todo app with a browser interface, JSON API, MongoDB persistence, 
 
 ## Run the app and MongoDB with Docker
 
-From this folder, start both services:
+From this folder, pull the latest published app image and start it with MongoDB:
 
 ```sh
-docker compose up --build
+docker compose up -d
 ```
 
-Open `http://localhost:8080/`. MongoDB is also available on `mongodb://localhost:27017` for local tools such as MongoDB Compass. The app uses the `DailyToDoDb` database and `Todos` collection. Compose stores database files in the `mongodb_data` volume, rolling application logs in the `logs_data` volume, and ASP.NET Data Protection keys in the `data_protection_keys` volume. Logs also appear in Docker Desktop container output.
+Open `http://localhost:8080/`. MongoDB is also available on `mongodb://localhost:27017` for local tools such as MongoDB Compass. The app uses the `DailyToDoDb` database and `Todos` collection. Compose stores database files in the `mongodb_data` volume, rolling application logs in the `logs_data` volume, and ASP.NET Data Protection keys in the `data_protection_keys` volume. Logs also appear in Docker Desktop container output; follow them with `docker compose logs -f`.
 
-Stop the services with `Ctrl+C`, or run `docker compose down`. The named volume remains so your todos persist. To also delete the database data, run `docker compose down --volumes`.
+Stop the services with `docker compose down`. The named volume remains so your todos persist. To also delete the database data, run `docker compose down --volumes`.
 
 This MongoDB container is configured without authentication for local development. Do not expose it to an untrusted network.
 
